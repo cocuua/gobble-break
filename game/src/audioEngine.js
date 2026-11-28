@@ -217,6 +217,13 @@ export class AudioEngine {
     this.releaseVoice('hide', 150);
   }
 
+  playSkilletBounce() {
+    if (!this.canSpawnVoice('skillet', 2)) return;
+    this.playTone(420, 980, 0.16, 'triangle', 0.2);
+    this.playTone(1380, 1620, 0.11, 'square', 0.12, 0.01);
+    this.releaseVoice('skillet', 200);
+  }
+
   playVictoryFanfare() {
     if (!this.ctx || this.muted || this.ctx.state !== 'running') return;
     const notes = [523.25, 659.25, 783.99, 1046.5];

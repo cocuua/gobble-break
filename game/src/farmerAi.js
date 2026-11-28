@@ -19,10 +19,10 @@ export class FarmerAi {
   }
 
   reset() {
-    this.x = 34;
-    this.y = VIEW.groundY - 52;
-    this.w = 44;
-    this.h = 56;
+    this.x = 30;
+    this.y = VIEW.groundY - 60;
+    this.w = 52;
+    this.h = 64;
     this.state = FARMER_STATE.chase;
     this.alertLevel = 0.72; // 0..1
     this.animTimer = 0;
@@ -142,10 +142,10 @@ export class FarmerAi {
         return {
           kind: 'knife',
           fromFarmer: true,
-          x: this.x + 42,
-          y: highThrow ? VIEW.groundY - 46 : VIEW.groundY - 24,
-          w: 32,
-          h: 14,
+          x: this.x + 48,
+          y: highThrow ? VIEW.groundY - 56 : VIEW.groundY - 26,
+          w: 44,
+          h: 20,
           vx: 255 + stage.id * 30,
           vy: highThrow ? -10 : 0,
           spin: 0,
@@ -166,10 +166,10 @@ export class FarmerAi {
 
   getHitbox() {
     return {
-      x: this.x + 10 + this.recoilX,
-      y: this.y + 8,
-      w: 24,
-      h: 44,
+      x: this.x + 12 + this.recoilX,
+      y: this.y + 10,
+      w: 28,
+      h: 50,
     };
   }
 }

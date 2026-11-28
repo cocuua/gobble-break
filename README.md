@@ -6,7 +6,7 @@
 
 **Gobble Break: The Great Thanksgiving Escape** is an original 16-bit side-scrolling pixel-art action & stealth turkey escape game built with pure HTML5 Canvas, ES modules, procedural offscreen pixel sprite atlases, and layered Web Audio API synthesis (100% offline, zero external network requests).
 
-Guide Barnaby the Turkey across three escalating Thanksgiving stages — **Autumn Farmyard**, **Twilight Smokehouse**, and **Roasting Kitchen** — outsmarting Farmer Ezekiel (who patrols, searches with a lantern cone, chases, lunges, and throws carving knives), dodging flaming brick ovens and dropping kitchen cleavers, hiding in haystacks, sliding under oak tables, triggering Close Call combos, and parrying blades with spicy pepper blasts.
+Guide Barnaby the Turkey across three escalating Thanksgiving stages — **Autumn Farmyard**, **Twilight Smokehouse**, and **Roasting Kitchen** — outsmarting Farmer Ezekiel (who patrols, searches with a lantern cone, chases, lunges, and throws carving knives), vaulting off cast-iron **Spring Skillets**, dodging flaming brick ovens and dropping kitchen cleavers, hiding in haystacks, sliding under oak tables, triggering Close Call combos, snuffing oven flames, and parrying blades back to stun Ezekiel with spicy pepper blasts.
 
 ## Controls
 - **Move**: `A/D` or `Left/Right`

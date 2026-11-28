@@ -56,9 +56,9 @@ export class StageDirector {
         obstacles.push({
           kind: 'cleaver',
           x: dropX,
-          y: -52,
-          w: 20,
-          h: 44,
+          y: -58,
+          w: 24,
+          h: 52,
           state: 'telegraph',
           timer: stage.id === 2 ? 0.72 : 0.88,
           vy: 0,
@@ -95,20 +95,30 @@ export class StageDirector {
       obstacles.push({
         kind: 'oven',
         x: ovenX,
-        y: VIEW.groundY - 48,
-        w: 56,
-        h: 48,
+        y: VIEW.groundY - 56,
+        w: 68,
+        h: 56,
         cycle: rng.range(0.5, 1.35),
         phase: 'telegraph', // idle -> telegraph -> blast
         flameLength: 0,
         closeCalled: false,
       });
-      // 烤箱上方放一排鼓励跳跃的玉米弧线
+      // 烤箱前方可选放置铸铁弹跳锅或一排鼓励跳跃的高空玉米弧线
+      if (rng.chance(0.42)) {
+        obstacles.push({
+          kind: 'skillet',
+          x: ovenX - 88,
+          y: VIEW.groundY - 20,
+          w: 44,
+          h: 20,
+          bounceTimer: 0,
+        });
+      }
       for (let i = 0; i < 3; i += 1) {
         pickups.push({
           kind: 'corn',
-          x: ovenX - 8 + i * 28,
-          y: VIEW.groundY - 94 - (i === 1 ? 14 : 0),
+          x: ovenX - 8 + i * 30,
+          y: VIEW.groundY - 104 - (i === 1 ? 16 : 0),
           w: 24,
           h: 24,
           bobPhase: i * 0.7,
@@ -125,9 +135,9 @@ export class StageDirector {
         obstacles.push({
           kind: 'haystack',
           x: VIEW.width + 40,
-          y: VIEW.groundY - 36,
-          w: 48,
-          h: 36,
+          y: VIEW.groundY - 40,
+          w: 56,
+          h: 40,
           rustle: 0,
         });
         // 草垛上空伴随一把高飞切肉刀，鼓励藏匿或滑铲
@@ -135,10 +145,10 @@ export class StageDirector {
           obstacles.push({
             kind: 'knife',
             fromFarmer: false,
-            x: VIEW.width + 180,
-            y: VIEW.groundY - 52,
-            w: 32,
-            h: 14,
+            x: VIEW.width + 185,
+            y: VIEW.groundY - 58,
+            w: 44,
+            h: 20,
             vx: -115 - stage.id * 22,
             vy: 0,
             spin: 0,
@@ -152,17 +162,17 @@ export class StageDirector {
         platforms.push({
           kind: 'table',
           x: tx,
-          y: VIEW.groundY - 36,
-          w: 92,
-          h: 36,
-          topY: VIEW.groundY - 36,
-          underClearanceY: VIEW.groundY - 22,
+          y: VIEW.groundY - 38,
+          w: 96,
+          h: 38,
+          topY: VIEW.groundY - 38,
+          underClearanceY: VIEW.groundY - 24,
         });
         // 餐桌上放高分玉米，同时高空来一把飞刀引导钻桌底或跳桌顶
         pickups.push({
           kind: 'corn',
-          x: tx + 34,
-          y: VIEW.groundY - 64,
+          x: tx + 36,
+          y: VIEW.groundY - 68,
           w: 24,
           h: 24,
           bobPhase: 0,
@@ -171,10 +181,10 @@ export class StageDirector {
         obstacles.push({
           kind: 'knife',
           fromFarmer: false,
-          x: tx + 130,
-          y: VIEW.groundY - 46,
-          w: 32,
-          h: 14,
+          x: tx + 134,
+          y: VIEW.groundY - 52,
+          w: 44,
+          h: 20,
           vx: -145,
           vy: 0,
           spin: 0,
@@ -193,14 +203,37 @@ export class StageDirector {
         kind: 'knife',
         fromFarmer: false,
         x: VIEW.width + 44,
-        y: highLane ? VIEW.groundY - 44 : VIEW.groundY - 22,
-        w: 32,
-        h: 14,
+        y: highLane ? VIEW.groundY - 52 : VIEW.groundY - 24,
+        w: 44,
+        h: 20,
         vx: -135 - stage.id * 28,
         vy: 0,
         spin: 0,
         closeCalled: false,
         parried: false,
+      });
+      return;
+    }
+
+    // 4. 翻滚南瓜或铸铁弹跳锅
+    if (rng.chance(0.32)) {
+      this.lastObstacleKind = 'skillet';
+      obstacles.push({
+        kind: 'skillet',
+        x: VIEW.width + 36,
+        y: VIEW.groundY - 20,
+        w: 44,
+        h: 20,
+        bounceTimer: 0,
+      });
+      pickups.push({
+        kind: rng.chance(0.35) ? 'pepper' : 'corn',
+        x: VIEW.width + 88,
+        y: VIEW.groundY - 122,
+        w: 24,
+        h: 24,
+        bobPhase: 0,
+        collected: false,
       });
       return;
     }
