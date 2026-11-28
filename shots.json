@@ -1,0 +1,6 @@
+[
+  { "name": "1-title-cover.png", "query": "?shot=title&seed=7" },
+  { "name": "2-farmyard-chase.png", "query": "?shot=farmyard&seed=7" },
+  { "name": "3-kitchen-oven.png", "query": "?shot=kitchen&seed=19" },
+  { "name": "4-caught-end.png", "query": "?shot=caught&seed=19" }
+]
