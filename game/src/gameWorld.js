@@ -199,7 +199,7 @@ export class GameWorld {
     if (this.screen === GAME_SCREEN.title) {
       this.scrollX += 64 * dt;
       this.player.animTime += dt * 10;
-      this.farmer.animTimer += dt * 8;
+      this.farmer.animTimer += dt * 10.5;
       this.updateAmbientLeaves(dt, 64 * dt);
       return;
     }

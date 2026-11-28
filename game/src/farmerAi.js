@@ -34,6 +34,7 @@ export class FarmerAi {
     this.searchTimer = 0;
     this.lungeTimer = 0;
     this.spottedFlash = 0;
+    this.lastStepFrame = 0;
   }
 
   stun(duration = 2.0, particles, rng) {
@@ -52,7 +53,24 @@ export class FarmerAi {
    */
   update(dt, world) {
     const { player, stage, particles, audio, rng } = world;
-    this.animTimer += dt * (this.state === FARMER_STATE.lunge ? 11 : 7.5);
+    const animFps =
+      this.state === FARMER_STATE.lunge
+        ? 14.5
+        : this.state === FARMER_STATE.stunned
+          ? 2.2
+          : this.state === FARMER_STATE.search
+            ? 5.0
+            : this.state === FARMER_STATE.patrol
+              ? 7.5
+              : 10.2 + this.alertLevel * 2.4;
+    this.animTimer += dt * animFps;
+    const stepFrame = Math.floor(this.animTimer) % 4;
+    if (stepFrame !== this.lastStepFrame) {
+      this.lastStepFrame = stepFrame;
+      if ((stepFrame === 0 || stepFrame === 2) && (this.state === FARMER_STATE.chase || this.state === FARMER_STATE.lunge)) {
+        particles.spawnDust(this.x + 22, VIEW.groundY - 2, 2, stage.id === 2 ? '#b8946e' : '#d6a46b', () => rng.next());
+      }
+    }
     this.flashTimer = Math.max(0, this.flashTimer - dt);
     this.spottedFlash = Math.max(0, this.spottedFlash - dt);
     this.recoilX += (0 - this.recoilX) * Math.min(1, dt * 14);

@@ -657,7 +657,28 @@ export class PixelRenderer {
     }
 
     const img = f.flashTimer > 0 ? frame.flash : frame.normal;
-    ctx.drawImage(img, fx, fy);
+    // 基于奔跑/扑抓/掷刀蓄力/眩晕状态的动态重心倾斜与脚步弹性
+    const tilt =
+      f.state === FARMER_STATE.stunned
+        ? -0.07
+        : f.throwWindup > 0
+          ? -0.08
+          : f.state === FARMER_STATE.lunge
+            ? 0.085
+            : f.state === FARMER_STATE.chase
+              ? 0.035
+              : 0;
+    const wobbleX = f.state === FARMER_STATE.stunned ? Math.round(Math.sin(world.time * 24) * 2) : 0;
+    const stepPhase = Math.floor(f.animTimer) % frames.length;
+    const bobScaleY = f.state === FARMER_STATE.stunned ? 1 : (stepPhase % 2 === 1 ? 0.97 : 1.02);
+    const bobScaleX = f.state === FARMER_STATE.stunned ? 1 : (stepPhase % 2 === 1 ? 1.02 : 0.99);
+
+    ctx.save();
+    ctx.translate(fx + wobbleX + Math.round(frame.w * 0.5), fy + 56);
+    ctx.rotate(tilt);
+    ctx.scale(bobScaleX, bobScaleY);
+    ctx.drawImage(img, -Math.round(frame.w * 0.5), -56);
+    ctx.restore();
 
     if (f.state === FARMER_STATE.stunned) {
       const starX = fx + 24 + Math.round(Math.sin(world.time * 16) * 8);
@@ -825,10 +846,14 @@ export class PixelRenderer {
     ctx.drawImage(atlas.corn.normal, 294, VIEW.groundY - 106 - bob);
 
     // 持刀怒追的农夫 + 感叹号
-    const fFrame = atlas.farmerRun[Math.floor(world.farmer.animTimer) % 2];
+    const fFrame = atlas.farmerRun[Math.floor(world.farmer.animTimer) % atlas.farmerRun.length];
     ctx.fillStyle = 'rgba(20, 8, 5, 0.45)';
     ctx.fillRect(88, VIEW.groundY - 2, 36, 4);
-    ctx.drawImage(fFrame.normal, 80, VIEW.groundY - 60);
+    ctx.save();
+    ctx.translate(80 + 26, VIEW.groundY - 4);
+    ctx.rotate(0.04);
+    ctx.drawImage(fFrame.normal, -26, -56);
+    ctx.restore();
     drawPanel(ctx, 96, VIEW.groundY - 82, 20, 16, '#8f1d14', '#ffca45');
     drawText(ctx, '!', 106, VIEW.groundY - 79, 11, '#fff4d6', 'center');
 
